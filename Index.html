@@ -1,0 +1,148 @@
+<!DOCTYPE >
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f0f0f">
+    <title>AniWeb - Anime Videos</title>
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="/css/all.min.css">
+
+    <script src="Script.js" defer></script>
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-start">
+            <button id="sidebarToggle" class="icon-button menu-button" type="button" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <a class="logo" href="#" data-page="home" aria-label="AniWeb home">
+                <span class="logo-mark"><i class="fa-solid fa-play"></i></span>
+                <span class="logo-text">AniWeb</span>
+            </a>
+        </div>
+
+        <div class="header-search">
+            <form class="search-box" id="searchForm" role="search">
+                <input type="search" id="searchInput" placeholder="Search anime" aria-label="Search anime" required>
+                <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+
+        <div class="header-actions">
+            <button id="themeToggle" class="icon-button theme-btn" type="button" aria-label="Switch to light mode"></button>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+     <div class="layout">
+
+        <!--SIDEBAR-->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <a href="#" class="active" data-page="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+                <a href="#" data-query="popular anime"><i class="fa-solid fa-fire"></i><span>Popular</span></a>
+                <a href="#" data-query="anime trailers"><i class="fa-solid fa-film"></i><span>Trailers</span></a>
+                <a href="#" data-query="anime openings"><i class="fa-solid fa-music"></i><span>Openings</span></a>
+                <a href="#" data-query="anime AMV"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AMVs</span></a>
+                <a href="#" data-query="anime movies"><i class="fa-solid fa-clapperboard"></i><span>Anime movies</span></a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+            <h2 class="sidebar-heading">Genres</h2>
+            <nav class="sidebar-nav genre-nav" aria-label="Anime genres">
+                <a href="#" data-query="action anime"><i class="fa-solid fa-bolt"></i><span>Action</span></a>
+                <a href="#" data-query="romance anime"><i class="fa-solid fa-heart"></i><span>Romance</span></a>
+                <a href="#" data-query="comedy anime"><i class="fa-solid fa-face-laugh"></i><span>Comedy</span></a>
+                <a href="#" data-query="fantasy anime"><i class="fa-solid fa-dragon"></i><span>Fantasy</span></a>
+                <a href="#" data-query="adventure anime"><i class="fa-solid fa-compass"></i><span>Adventure</span></a>
+                <a href="#" data-query="isekai anime"><i class="fa-solid fa-wand-sparkles"></i><span>Isekai</span></a>
+            </nav>
+
+            <div class="sidebar-divider"></div>
+            <h2 class="sidebar-heading">Anime sites</h2>
+            <nav class="sidebar-nav resource-nav" aria-label="Anime websites">
+                <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-tv"></i><span>Crunchyroll</span><i class="fa-solid fa-arrow-up-right-from-square external-icon"></i></a>
+                <a href="https://myanimelist.net/anime.php" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-star"></i><span>MyAnimeList</span><i class="fa-solid fa-arrow-up-right-from-square external-icon"></i></a>
+                <a href="https://anilist.co/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-list-check"></i><span>AniList</span><i class="fa-solid fa-arrow-up-right-from-square external-icon"></i></a>
+            </nav>
+        </aside>
+
+
+        <!--CONTENT-->
+        <main class="main-content">
+
+            <!--CATEGORY BUTTONS-->
+            <div class="categories" aria-label="Filter videos by category">
+                <button class="category active" data-query="anime">All</button>
+                <button class="category" data-query="action anime">Action</button>
+                <button class="category" data-query="romance anime">Romance</button>
+                <button class="category" data-query="anime trailer">Trailers</button>
+                <button class="category" data-query="anime opening">Openings</button>
+                <button class="category" data-query="anime AMV">AMV</button>
+                <button class="category" data-query="anime movies">Movies</button>
+            </div>
+
+            <nav class="content-links" aria-label="More anime content">
+                <span class="content-links-label">Explore anime:</span>
+                <a class="content-link" href="https://www.youtube.com/results?search_query=latest+anime+trailers" target="_blank" rel="noopener noreferrer" data-query="latest anime trailers">Latest trailers</a>
+                <a class="content-link" href="https://www.youtube.com/results?search_query=anime+movie+trailers" target="_blank" rel="noopener noreferrer" data-query="anime movie trailers">Movie trailers</a>
+                <a class="content-link" href="https://www.youtube.com/results?search_query=best+anime+openings" target="_blank" rel="noopener noreferrer" data-query="best anime openings">Anime openings</a>
+                <a class="content-link" href="https://www.youtube.com/results?search_query=anime+news+and+releases" target="_blank" rel="noopener noreferrer" data-query="anime news and releases">News &amp; releases</a>
+                <a class="content-link" href="https://www.youtube.com/results?search_query=anime+reviews+and+recommendations" target="_blank" rel="noopener noreferrer" data-query="anime reviews and recommendations">Reviews</a>
+            </nav>
+
+            <!-- LOADING MESSAGE -->
+            <p id="loading" class="message" hidden>Loading...</p>
+
+
+             <!-- ERROR MESSAGE -->
+              <p id="errorMessage" class="error"></p>
+
+            <div class="section-heading">
+                <h1 id="sectionTitle">Recommended anime videos</h1>
+                <p id="resultCount"></p>
+            </div>
+
+              <!-- VIDEO GRID -->
+               <section id="videoContainer" class="video-grid"></section>
+
+
+               <!-- LOAD MORE -->
+                <button id="loadMore" class="load-more">More</button>
+
+        </main>
+
+     </div>
+
+
+     <!-- VIDEO PLAYER MODAL -->
+      <div id="videoModal" class="modal">
+
+        <div class="modal-content">
+
+            <button id="closeModal" class="close-btn"></button>
+
+            <div class="player-container">
+                <iframe 
+                 id="videoPlayer" 
+                 src="" 
+                 title="Anime video player" 
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                 allowfullscreen>
+                 </iframe>
+            </div>
+
+            <h2 id="playerTitle"></h2>
+
+            <p id="playerChannel"></p>
+
+        </div>
+
+      </div>
+      
+</body>
+</html>
